@@ -372,22 +372,15 @@ body{font-family:'Tajawal',sans-serif;background:var(--off);color:var(--text);ov
 .form-bg{background:linear-gradient(150deg,var(--p1) 0%,var(--p2) 50%,var(--p3) 100%)}
 .form-bg .sec-h{color:#fff}
 .form-wrap{background:rgba(255,255,255,.06);backdrop-filter:blur(18px);border:1px solid rgba(201,160,64,.16);border-radius:26px;padding:44px;margin-top:44px}
-.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.fg{display:flex;flex-direction:column;gap:7px}
-.fg.full{grid-column:1/-1}
-.fg label{color:var(--g3);font-size:.82rem;font-weight:600;display:flex;align-items:center;gap:7px}
-.fg input,.fg select,.fg textarea{background:rgba(255,255,255,.08);border:1px solid rgba(201,160,64,.16);border-radius:11px;padding:13px 16px;color:#fff;font-family:'Tajawal',sans-serif;font-size:.93rem;outline:none;transition:all .3s}
-.fg input::placeholder,.fg textarea::placeholder{color:rgba(255,255,255,.32)}
-.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--g1);background:rgba(255,255,255,.11);box-shadow:0 0 18px rgba(201,160,64,.16)}
-.fg select option{background:var(--p2);color:#fff}
-.fg textarea{resize:vertical;min-height:90px}
-.upload-z{border:2px dashed rgba(201,160,64,.26);border-radius:14px;padding:28px;text-align:center;cursor:pointer;transition:all .3s;background:rgba(255,255,255,.04)}
-.upload-z:hover{border-color:var(--g1);background:rgba(201,160,64,.07)}
-.upload-z .u-ic{font-size:2.3rem;margin-bottom:10px}
-.upload-z p{color:rgba(255,255,255,.62);font-size:.87rem}
-.upload-z span{color:var(--g3);font-weight:600}
-.f-submit{text-align:center;margin-top:28px}
-.f-note{color:rgba(255,255,255,.32);font-size:.76rem;margin-top:13px}
+
+
+
+
+
+
+
+
+
 
 /* ══ FOOTER ══ */
 footer{background:var(--p1);padding:60px 48px 0;position:relative;overflow:hidden}
@@ -442,7 +435,7 @@ footer::before{content:'';position:absolute;top:0;right:0;left:0;height:2px;back
   .tl-grid{grid-template-columns:1fr}
   .tl-line{display:none}
   .checks{grid-template-columns:1fr}
-  .f-grid{grid-template-columns:1fr}
+
   #nav{padding:12px 22px}
   .nav-links{display:none}
   .sec{padding:64px 24px}
@@ -772,31 +765,13 @@ footer::before{content:'';position:absolute;top:0;right:0;left:0;height:2px;back
 <!-- FORM -->
 <section class="sec form-bg" id="form">
   <div class="sec-inner">
-    <div class="rv"><div class="sec-tag" style="color:var(--g3)">نموذج التقديم</div><h2 class="sec-h" style="color:#fff">ابدأ رحلتك نحو <span style="color:var(--g3)">التميز</span></h2><p style="color:rgba(255,255,255,.58);font-size:.97rem;margin-bottom:4px">تعبئة البيانات الشخصية وإرفاق المستندات المطلوبة للتقديم</p></div>
+    <div class="rv">
+      <div class="sec-tag" style="color:var(--g3)">نموذج التسجيل</div>
+      <h2 class="sec-h" style="color:#fff">التسجيل لجائزة قطر للتميز العلمي</h2>
+    </div>
     <div class="form-wrap rv">
-      <div class="f-grid">
-        <div class="fg"><label>👤 الاسم وفق البطاقة الشخصية</label><input type="text" placeholder="الاسم الرباعي كاملاً"></div>
-        <div class="fg"><label>🪪 رقم البطاقة الشخصية</label><input type="text" placeholder="28401XXXXXXXX"></div>
-        <div class="fg"><label>🏫 اسم المدرسة</label><input type="text" placeholder="اسم المدرسة الثانوية"></div>
-        <div class="fg"><label>📚 نوع التعليم</label><select><option value="">اختر نوع التعليم</option><option>حكومي</option><option>خاص</option></select></div>
-        <div class="fg"><label>📞 الهاتف النقال</label><input type="tel" placeholder="+974 XXXX XXXX"></div>
-        <div class="fg"><label>📧 البريد الإلكتروني</label><input type="email" placeholder="your@email.com"></div>
-        <div class="fg full"><label>📍 العنوان الكامل</label><input type="text" placeholder="المنطقة، الشارع، رقم المبنى"></div>
-        <div class="fg full"><label>🏆 الميدالية المستهدفة</label><select><option value="">اختر الميدالية المستهدفة</option><option>الميدالية البلاتينية – 95% فأكثر</option><option>الميدالية الذهبية – 85% فأكثر</option></select></div>
-        <div class="fg full"><label>📝 ملخص الأنشطة والإنجازات</label><textarea placeholder="اذكر أبرز أنشطتك القيادية وإسهاماتك المجتمعية وإنجازاتك خلال السنوات الثلاث..."></textarea></div>
-        <div class="fg full"><label>📎 رفع الوثائق والمستندات</label>
-          <div class="upload-z" onclick="this.querySelector('input').click()">
-            <input type="file" multiple style="display:none" accept=".pdf,.jpg,.png,.docx">
-            <div class="u-ic">📁</div>
-            <p><span>اضغط لاختيار الملفات</span> أو اسحب وأفلت هنا</p>
-            <p style="margin-top:6px;font-size:.78rem;opacity:.5">PDF · JPG · PNG · DOCX – الحجم الأقصى 10MB لكل ملف</p>
-          </div>
-        </div>
-      </div>
-      <div class="f-submit">
-        <button class="btn-gold" onclick="sendForm(event)" style="font-size:1rem;padding:16px 56px">إرسال طلب الترشح ✦</button>
-        <p class="f-note">* بالضغط على إرسال، تتعهد بصحة جميع البيانات والمرفقات المقدمة</p>
-      </div>
+      <p style="color:rgba(255,255,255,.8);margin-bottom:22px">يتضمن النموذج ستة حقول. اكتب إنجازاتك في فقرة من 10 إلى 20 جملة، بحد أقصى 300 كلمة. لا يلزم إرفاق مستندات للتسجيل.</p>
+      <a class="btn-gold" href="https://docs.google.com/forms/d/e/1FAIpQLSew0evHtKr_05a9PEj3rbOHx25Ia2gODOXs1DDmNG-8IhICFA/viewform?usp=header">افتح نموذج التسجيل</a>
     </div>
   </div>
 </section>
@@ -933,7 +908,6 @@ function toggleCat(header){
 }
 
 // Form
-function sendForm(e){const b=e.target;b.textContent='✓ تم إرسال طلبك بنجاح!';b.style.background='linear-gradient(135deg,#2ecc71,#27ae60)';b.style.color='#fff';setTimeout(()=>{b.textContent='إرسال طلب الترشح ✦';b.style.background='';b.style.color=''},3000);}
 
 document.addEventListener('DOMContentLoaded',initChecklist);
 </script>
